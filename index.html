@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muraqabah</title>
+<meta name="theme-color" content="#006644">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <div class="brand"><h1 lang="ar" dir="rtl">مراقبة</h1><span>Muraqabah</span></div>
+    <div id="mood" class="mood" role="img" aria-label="Status">😊</div>
+  </div>
+  <div class="stats">
+    <div><b id="stP">0</b><small>Piety Days</small></div>
+    <div><b id="stS">0</b><small>Salah Days</small></div>
+    <div><b id="stG">0</b><small>Gaze-Guarded Days</small></div>
+    <div><b id="stK">0</b><small>Current Streak (days)</small></div>
+  </div>
+</header>
+
+<main>
+  <nav class="months">
+    <button id="prev" class="arrow" aria-label="Previous month">‹</button>
+    <div class="mt"><h2 id="mTitle"></h2><p id="hTitle"></p><button id="todayBtn" class="link">Go to today</button></div>
+    <button id="next" class="arrow" aria-label="Next month">›</button>
+  </nav>
+  <div class="dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+  <div id="grid" class="grid"></div>
+
+  <section id="panel" class="panel" aria-live="polite">
+    <h3 id="pDate"></h3>
+    <p id="pHijri" class="hj-line"></p>
+    <button id="bS" class="tog" aria-pressed="false">Salah Completed</button>
+    <button id="bG" class="tog" aria-pressed="false">Gaze Guarded</button>
+    <button id="bP" class="tog gold" aria-pressed="false">Day of Piety</button>
+    <label for="note">Note for this day</label>
+    <textarea id="note" rows="3" maxlength="300" placeholder="e.g. Prayed Fajr late"></textarea>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <button id="exp" class="ghost">Export backup</button>
+    <label class="ghost" for="imp">Import backup</label>
+    <input id="imp" type="file" accept="application/json,.json" hidden>
+  </div>
+  <div class="foot adj">
+    <span>Hijri date adjustment</span>
+    <button id="adjM" class="ghost sm" aria-label="Move Hijri dates back one day">−</button>
+    <output id="adjV">0</output>
+    <button id="adjP" class="ghost sm" aria-label="Move Hijri dates forward one day">+</button>
+  </div>
+  <p class="priv">Data stays on this device only. Export a backup regularly.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
