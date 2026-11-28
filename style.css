@@ -55,3 +55,16 @@ footer{max-width:640px;margin:0 auto;padding:4px 12px 28px;text-align:center}
 .ghost.sm{padding:4px 12px;font-size:18px}
 .adj{color:var(--mute)}
 .priv{font-size:12px;color:var(--mute);margin-top:12px}
+
+/* v2: per-prayer ticks, emoji status, locking */
+.mood{width:auto;min-width:36px;padding:0 9px;border-radius:18px;font-size:18px}
+.prayers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.state{font-size:14px;color:var(--mute);margin-top:-6px}
+.tog:disabled{cursor:not-allowed}
+.tog:disabled[aria-pressed=false]{opacity:.5}
+.tog:disabled[aria-pressed=true]{opacity:1}
+.day{min-height:58px}
+.em{height:15px;line-height:15px;font-size:11px;white-space:nowrap}
+.em small{font-size:10px;color:var(--mute)}
+.day.sel .em small{color:var(--cream)}
+.day.future{opacity:.6}
